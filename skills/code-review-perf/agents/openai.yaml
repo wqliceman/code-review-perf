@@ -1,0 +1,4 @@
+interface:
+  display_name: "code-review-perf · 代码深度评审与性能优化专家"
+  short_description: "按调用链和实测评估缺陷、长稳与性能风险，结合行业惯例判断整改价值"
+  default_prompt: "使用 $code-review-perf 只读评审当前项目，抓大放小，按影响说明哪些先修、先测或保留。对有争议的优化，参考同类产品，比较现场收益和长期维护成本。"
