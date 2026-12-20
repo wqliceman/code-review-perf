@@ -1,6 +1,6 @@
 # code-review-perf
 
-**代码深度评审与性能优化专家** · 中文 Codex Skill · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
+**代码深度评审与性能优化专家** · 中文 Codex Skill · v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
 
 用它评审一次 Git 变更、排查网关长时间运行后的异常，或在发布前判断证据是否充分。每个发现都要说明触发条件、实际后果、代码依据和验证办法。评审的结果可以是先修、先测、保留现状或暂缓。
 
@@ -36,7 +36,7 @@ $code-review-perf 只读评审当前工作区改动。优先检查会导致数�
 适合有本仓库读取权限、已配置 GitHub 访问的工程师。以下请求固定安装可复现的版本。
 
 ```text
-使用 $skill-installer 从 https://github.com/wqliceman/code-review-perf/tree/v1.0.0/skills/code-review-perf
+使用 $skill-installer 从 https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf
 安装 code-review-perf 到当前用户。如果已有同名技能，请先保留原目录，不要重复安装。
 ```
 
@@ -44,17 +44,17 @@ $code-review-perf 只读评审当前工作区改动。优先检查会导致数�
 
 ### 方式二 · Windows 离线安装
 
-1. 从 [v1.0.0 发布页](https://github.com/wqliceman/code-review-perf/releases/tag/v1.0.0) 下载 `code-review-perf-v1.0.0.zip` 和 `SHA256SUMS`。已有离线包时直接使用维护者提供的这两个文件。
+1. 从 [v1.0.1 发布页](https://github.com/wqliceman/code-review-perf/releases/tag/v1.0.1) 下载 `code-review-perf-v1.0.1.zip` 和 `SHA256SUMS`。已有离线包时直接使用维护者提供的这两个文件。
 2. 在下载目录打开 PowerShell，运行下列命令核对文件，解压到一个新目录，再从解压目录执行安装。
 
 ```powershell
-$zip = 'code-review-perf-v1.0.0.zip'
+$zip = 'code-review-perf-v1.0.1.zip'
 $line = Get-Content -LiteralPath .\SHA256SUMS | Where-Object { $_.EndsWith("  $zip") }
 if (!$line -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne ($line -split '\s+')[0]) {
     throw '校验失败，请重新获取同一版本的 ZIP 和 SHA256SUMS'
 }
-Expand-Archive -LiteralPath $zip -DestinationPath .\code-review-perf-v1.0.0
-Set-Location .\code-review-perf-v1.0.0
+Expand-Archive -LiteralPath $zip -DestinationPath .\code-review-perf-v1.0.1
+Set-Location .\code-review-perf-v1.0.1
 .\install.ps1
 ```
 
@@ -147,6 +147,10 @@ $code-review-perf 仅修复上轮已确认的 PF-02 重复请求问题。
 
 **何时查同类产品。** 新增通用功能、增减配置项、调整默认行为、优化价值不明或复杂度明显增加时，先查已有决策，再找同一场景下的可靠依据。注明来源、版本及限制。明确缺陷、既有规则回归和简单文案可直接处理。若限制联网，使用现有资料并标出缺口。
 
+**触发调研后怎样报告。** 快评也要说清四件事。现场维持现状有什么后果？同类产品如何处理，依据在哪？最小改动对长稳和维护有何影响？最终建议是什么，理由是什么？可以合并为一小段。已有对照仍适用时直接引用，资料不足时说明缺口和核实方法。
+
+例如，既定规则要求重启后保留同源采样，但测试证实采样丢失。修复丢失并补回归有直接依据。若同时提议新增三种启动策略，应单独说明现场需求和配置兼容代价。没有证据表明现有策略无法满足需求时，可先维持原选项，等有具体工况再评估。缺少同类产品资料不影响对已证实缺陷的处置。
+
 **如何作取舍。** 可以维持现状、简化功能、改善体验、实施必要功能或暂缓。建议改动时要能说明验收条件，暂缓时保留风险和重评条件。避免把竞品差异直接记成缺陷。
 
 ### 技能内容
@@ -157,9 +161,11 @@ $code-review-perf 仅修复上轮已确认的 PF-02 重复请求问题。
 | [综合清单](skills/code-review-perf/references/review-checklist.md) · [长稳](skills/code-review-perf/references/stability.md) · [性能对照](skills/code-review-perf/references/performance.md) · [发布复核](skills/code-review-perf/references/release.md) | 按实际问题选取检查范围 |
 | [Go](skills/code-review-perf/references/go.md) · [.NET](skills/code-review-perf/references/dotnet.md) · [前端](skills/code-review-perf/references/frontend.md) | 技术栈专项 |
 | [评审报告](skills/code-review-perf/assets/review-report.md) · [整改台账](skills/code-review-perf/assets/remediation-ledger.md) · [性能比较](skills/code-review-perf/assets/performance-comparison.md) | 需要落盘时可裁剪的模板 |
-| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 9 个输入与预期检查点，供维护者核对技能行为 |
+| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 10 个输入与预期检查点，供维护者核对技能行为 |
 
 ## 升级和回退
+
+从 v1.0.0 更新到 v1.0.1 时，沿用原安装位置和调用名。更新后查看安装目录中的 `SKILL.md`，确认 `metadata.version` 为 `1.0.1`。已安装的电脑无需重复新装。
 
 **Windows 离线更新。** 下载目标版本，按安装步骤核验并解压到新目录。从该目录运行下面的命令。请先查看本地自定义修改，更新会替换整个技能目录。
 
@@ -174,7 +180,7 @@ $code-review-perf 仅修复上轮已确认的 PF-02 重复请求问题。
 ```powershell
 git clone https://github.com/wqliceman/code-review-perf.git
 Set-Location code-review-perf
-git switch --detach v1.0.0
+git switch --detach v1.0.1
 .\install.ps1
 ```
 
@@ -183,14 +189,14 @@ git switch --detach v1.0.0
 ## 团队分发
 
 1. 维护者先核对技能中的 `metadata.version`、Git 标签及发布说明。选择一个稳定版本，保留同批 ZIP 和 SHA256SUMS。
-2. 有私有仓库读取权限的工程师可以直接从 [Releases](https://github.com/wqliceman/code-review-perf/releases) 下载。离线环境可在授权范围内分发这两个文件，无需复制个人 Codex 配置和登录信息。
+2. 工程师可以直接从 [Releases](https://github.com/wqliceman/code-review-perf/releases) 下载。离线环境可在授权范围内分发这两个文件，无需复制个人 Codex 配置和登录信息。
 3. 复核重要结论时，记录**技能版本**和**被评审项目的提交号**，必要时附上对应的测试环境。两者独立发布。
 
 ## 常见问题
 
 | 现象 | 处理办法 |
 | --- | --- |
-| 仓库或版本页显示 404 | 确认登录的 GitHub 账号有私有仓库读取权限，或向维护者获取离线包 |
+| 仓库或版本页显示 404 | 确认仓库地址、版本标签和访问权限，或向维护者获取离线包 |
 | PowerShell 拒绝执行脚本 | 遵循所在组织的执行策略，改用手动复制整个技能文件夹的方式 |
 | 找不到入口 | 核对目录层级，确保 `code-review-perf/SKILL.md` 存在。重新打开 Codex，并核对当前项目的技能配置 |
 | 出现两个同名入口 | 检查个人目录、旧版安装目录和项目目录，比较内容后将多余副本移到扫描目录外备份 |
