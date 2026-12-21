@@ -50,7 +50,6 @@ Copy-Item -LiteralPath $source -Destination $stage -Recurse
 if ((Resolve-Path -LiteralPath $stage).Path -ne $stage) { throw '暂存路径异常。' }
 if ($installed.Count) {
     Move-Item -LiteralPath $target -Destination $backup
-    Write-Output "旧版已备份到 $backup"
 }
 try {
     if (Test-Path -LiteralPath $target) { throw '安装目录已被占用。' }
@@ -61,5 +60,7 @@ try {
     }
     throw
 }
+# 管道可能在首条输出后停止，替换完成前不要输出。
+if ($installed.Count) { Write-Output "旧版已备份到 $backup" }
 Write-Output "安装完成 $target"
 Write-Output '在 Codex 中输入 $code-review-perf 。若列表尚未刷新，请重启 Codex。'

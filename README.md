@@ -1,6 +1,6 @@
 # code-review-perf
 
-**代码深度评审与性能优化专家** · 中文 Codex Skill · v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
+**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.2 · 已发布 v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
 
 用它评审一次 Git 变更、排查网关长时间运行后的异常，或在发布前判断证据是否充分。每个发现都要说明触发条件、实际后果、代码依据和验证办法。评审的结果可以是先修、先测、保留现状或暂缓。
 
@@ -29,7 +29,11 @@ $code-review-perf 只读评审当前工作区改动。优先检查会导致数�
 
 内置 Go、C#/.NET、Vue/TypeScript 和工业网关专项参考。其他技术栈也能使用通用的证据核查流程。只做普通功能开发或纯视觉调整时，无需启动完整评审。
 
+复评沿用原编号，区分重复报告、回归和待验项。发布前对照已交付基线与候选变化，分别判断各目标包的必验条件。
+
 ## 安装
+
+下列固定版本命令和校验值对应已发布的安装包。使用本地源码时，以 `skills/code-review-perf/SKILL.md` 中的版本为准，核对本地修改后从仓库根目录执行 `.\install.ps1 -Update`。
 
 **新电脑推荐直接用 Codex 安装。** 两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
 
@@ -159,7 +163,7 @@ Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction 
 
 ```text
 只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
-期望版本分别为 1.1.0 和 1.0.1。只装了一个就只核对该项，不安装、不更新、不修改文件。
+使用本页固定发行包时，期望版本分别为 1.1.0 和 1.0.1。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
 ```
 
 先做一个不会修改工作区的检查。
@@ -247,11 +251,11 @@ $code-review-perf 仅修复上轮已确认的 PF-02 重复请求问题。
 | [综合清单](skills/code-review-perf/references/review-checklist.md) · [长稳](skills/code-review-perf/references/stability.md) · [性能对照](skills/code-review-perf/references/performance.md) · [发布复核](skills/code-review-perf/references/release.md) | 按实际问题选取检查范围 |
 | [Go](skills/code-review-perf/references/go.md) · [.NET](skills/code-review-perf/references/dotnet.md) · [前端](skills/code-review-perf/references/frontend.md) | 技术栈专项 |
 | [评审报告](skills/code-review-perf/assets/review-report.md) · [整改台账](skills/code-review-perf/assets/remediation-ledger.md) · [性能比较](skills/code-review-perf/assets/performance-comparison.md) | 需要落盘时可裁剪的模板 |
-| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 10 个输入与预期检查点，供维护者核对技能行为 |
+| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 14 个输入与预期检查点，供维护者核对技能行为 |
 
 ## 升级和回退
 
-[安装脚本](install.ps1) 首次安装到 `~/.agents/skills/code-review-perf`，升级时也识别 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）。项目安装或链接目录请按原方式维护。从 v1.0.0 更新到 v1.0.1 时，沿用原安装位置和调用名。更新后查看安装目录中的 `SKILL.md`，确认 `metadata.version` 为 `1.0.1`。已安装的电脑无需重复新装。
+[安装脚本](install.ps1) 首次安装到 `~/.agents/skills/code-review-perf`，升级时也识别 `$CODEX_HOME/skills`（默认 `~/.codex/skills`）。项目安装或链接目录请按原方式维护。升级时沿用原安装位置和调用名。更新后查看安装目录中的 `SKILL.md`，确认 `metadata.version` 与所选版本一致。已安装的电脑无需重复新装。
 
 **Windows 离线更新。** 下载目标版本，按[离线包说明](#下载离线包)核验并解压到新目录。从该目录运行下面的命令。请先查看本地自定义修改，更新会替换整个技能目录。
 
