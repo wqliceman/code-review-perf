@@ -1,6 +1,6 @@
 # code-review-perf
 
-**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.4 · 已发布 v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
+**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.4 · 已发布 v1.0.4 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
 
 用它评审一次 Git 变更、排查网关长时间运行后的异常，或在发布前判断证据是否充分。每个发现都要说明触发条件、实际后果、代码依据和验证办法。评审的结果可以是先修、先测、保留现状或暂缓。
 
@@ -55,8 +55,8 @@ $code-review-perf 只读评审当前工作区改动。优先检查会导致数�
 先检查用户目录和当前项目，已有同名技能就跳过并报告版本，不覆盖个人修改。
 安装完整目录，完成后核对技能名称、版本、路径和加载状态，不修改业务项目。
 
-https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements
-https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf
+https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements
+https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf
 ```
 
 ### 用 npx 安装
@@ -64,8 +64,8 @@ https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-per
 适合首次安装。在终端运行需要的那一行，两行都执行就装齐。命令使用 [Skills CLI](https://github.com/vercel-labs/skills)，`-g` 安装到当前用户，`-a codex` 指定 Codex，`-y` 自动确认。**已有同名目录或个人修改时请跳过该行。** Windows 若限制 `npx.ps1`，可将行首改成 `npx.cmd`。
 
 ```sh
-npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.0/skills/product-requirements -g -a codex -y
-npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.1/skills/code-review-perf -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/product-requirements/tree/v1.1.3/skills/product-requirements -g -a codex -y
+npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0.4/skills/code-review-perf -g -a codex -y
 ```
 
 ### PowerShell 在线安装
@@ -74,8 +74,8 @@ npx -y skills@1.11.0 add https://github.com/wqliceman/code-review-perf/tree/v1.0
 
 ```powershell
 $packages = @(
-    @{ Name = 'product-requirements'; Tag = 'v1.1.0'; SHA256 = '851c34cf931b838e361a175d6e29d70ee06224cc5d73785e63adfb831d740c24' }
-    @{ Name = 'code-review-perf'; Tag = 'v1.0.1'; SHA256 = '2f1926de61d47d345255b12e2472d113becf6714f3b6f3414911a3a0b7b9dded' }
+    @{ Name = 'product-requirements'; Tag = 'v1.1.3'; SHA256 = '4e5aaeea0a70c2729296cc0a3af071cdf3bc7e8ecc434446b2d8dd2cce1a03ab' }
+    @{ Name = 'code-review-perf'; Tag = 'v1.0.4'; SHA256 = '4eadbde091d66c0117e2c049784b7066faab40502a2603c91f0b2cd6b899d44a' }
 )
 $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 $codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
@@ -104,7 +104,7 @@ foreach ($pkg in $packages) {
   set -eu
   dest="$HOME/.agents/skills"
   tmp=$(mktemp -d)
-  for item in product-requirements:v1.1.0 code-review-perf:v1.0.1; do
+  for item in product-requirements:v1.1.3 code-review-perf:v1.0.4; do
     name=${item%:*}
     tag=${item#*:}
     if [ -e "$dest/$name" ] || [ -L "$dest/$name" ] || [ -e "${CODEX_HOME:-$HOME/.codex}/skills/$name" ]; then
@@ -126,8 +126,8 @@ foreach ($pkg in $packages) {
 
 | 技能 | 发行包 | 校验文件 |
 | --- | --- | --- |
-| 需求分析 | [product-requirements-v1.1.0.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/product-requirements-v1.1.0.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.0/SHA256SUMS) |
-| 代码评审 | [code-review-perf-v1.0.1.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/code-review-perf-v1.0.1.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.1/SHA256SUMS) |
+| 需求分析 | [product-requirements-v1.1.3.zip](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/product-requirements-v1.1.3.zip) | [SHA256SUMS](https://github.com/wqliceman/product-requirements/releases/download/v1.1.3/SHA256SUMS) |
+| 代码评审 | [code-review-perf-v1.0.4.zip](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/code-review-perf-v1.0.4.zip) | [SHA256SUMS](https://github.com/wqliceman/code-review-perf/releases/download/v1.0.4/SHA256SUMS) |
 
 在 Windows 上进入对应文件夹，运行以下命令。每个文件夹内只放一个发行包和它的校验文件。升级时将最后一行改为 `& "$folder\install.ps1" -Update`。
 
@@ -163,7 +163,7 @@ Expand-Archive -LiteralPath $zip.FullName -DestinationPath $folder -ErrorAction 
 
 ```text
 只读检查 product-requirements 和 code-review-perf 的实际加载路径、是否重复和 SKILL.md 中的 metadata.version。
-使用本页固定发行包时，期望版本分别为 1.1.0 和 1.0.1。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
+使用本页固定发行包时，期望版本分别为 1.1.3 和 1.0.4。使用源码时按各自的 metadata.version 核对。只装了一个就只核对该项，不安装、不更新、不修改文件。
 ```
 
 先做一个不会修改工作区的检查。
@@ -282,6 +282,8 @@ git switch --detach v1.0.1
 后续在这个仓库运行 `git fetch --tags`，用 `git switch --detach <目标标签>` 切换版本，再执行 `.\install.ps1 -Update` 或按手动安装步骤更新。检出与安装相互独立，更新 Git 仓库后需要同步安装目录。
 
 ## 团队分发
+
+当 `main` 上的 `skills/code-review-perf/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/code-review-perf/releases/latest)，附完整离线包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
 
 1. 维护者先核对技能中的 `metadata.version`、Git 标签及发布说明。选择一个稳定版本，保留同批 ZIP 和 SHA256SUMS。
 2. 工程师可以直接从 [Releases](https://github.com/wqliceman/code-review-perf/releases) 下载。离线环境可在授权范围内分发这两个文件，无需复制个人 Codex 配置和登录信息。
