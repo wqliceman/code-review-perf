@@ -1,6 +1,6 @@
 # code-review-perf
 
-**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.2 · 已发布 v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
+**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.3 · 已发布 v1.0.1 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
 
 用它评审一次 Git 变更、排查网关长时间运行后的异常，或在发布前判断证据是否充分。每个发现都要说明触发条件、实际后果、代码依据和验证办法。评审的结果可以是先修、先测、保留现状或暂缓。
 
@@ -251,7 +251,7 @@ $code-review-perf 仅修复上轮已确认的 PF-02 重复请求问题。
 | [综合清单](skills/code-review-perf/references/review-checklist.md) · [长稳](skills/code-review-perf/references/stability.md) · [性能对照](skills/code-review-perf/references/performance.md) · [发布复核](skills/code-review-perf/references/release.md) | 按实际问题选取检查范围 |
 | [Go](skills/code-review-perf/references/go.md) · [.NET](skills/code-review-perf/references/dotnet.md) · [前端](skills/code-review-perf/references/frontend.md) | 技术栈专项 |
 | [评审报告](skills/code-review-perf/assets/review-report.md) · [整改台账](skills/code-review-perf/assets/remediation-ledger.md) · [性能比较](skills/code-review-perf/assets/performance-comparison.md) | 需要落盘时可裁剪的模板 |
-| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 14 个输入与预期检查点，供维护者核对技能行为 |
+| [评审场景](skills/code-review-perf/evals/review-scenarios.json) | 18 个输入与预期检查点，供维护者核对技能行为 |
 
 ## 升级和回退
 
