@@ -1,6 +1,6 @@
 # code-review-perf
 
-**代码深度评审与性能优化专家** · 中文 Codex Skill · 当前源码 v1.0.4 · 已发布 v1.0.4 · [下载最新版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看所有版本](https://github.com/wqliceman/code-review-perf/releases) · [技能定义](skills/code-review-perf/SKILL.md)
+**代码深度评审与性能优化** · Code Review & Performance · 当前源码 v1.0.5 · [最新发行版](https://github.com/wqliceman/code-review-perf/releases/latest) · [查看技能](skills/code-review-perf/SKILL.md)
 
 用它评审一次 Git 变更、排查网关长时间运行后的异常，或在发布前判断证据是否充分。每个发现都要说明触发条件、实际后果、代码依据和验证办法。评审的结果可以是先修、先测、保留现状或暂缓。
 
@@ -33,9 +33,32 @@ $code-review-perf 只读评审当前工作区改动。优先检查会导致数�
 
 ## 安装
 
+### WorkBuddy 和其他客户端
+
+同一个客户端只装一份。先在「已安装」中查找 `code-review-perf` 或「代码深度评审与性能优化」，已有个人修改时先备份。两个包使用相同的参考文档、模板和复验场景，无需运行安装脚本。
+
+| 客户端 | 下载最新版 | 安装步骤 |
+| --- | --- | --- |
+| WorkBuddy 桌面端 | [code-review-perf-workbuddy.zip](https://github.com/wqliceman/code-review-perf/releases/latest/download/code-review-perf-workbuddy.zip) | 在「专家·技能·连接器」→「技能」→「添加技能」→「上传技能」选择 ZIP，在「已安装」中确认已启用。 |
+| Codex 及其他支持 Agent Skills 的客户端 | [code-review-perf.zip](https://github.com/wqliceman/code-review-perf/releases/latest/download/code-review-perf.zip) | 解压后将 `code-review-perf` 整个文件夹放入客户端的用户技能目录。Codex 可用 `~/.agents/skills/`。 |
+
+Windows 上也可手动安装 WorkBuddy 专用包。解压到 `%USERPROFILE%\.workbuddy\skills\`，确认入口为 `code-review-perf\SKILL.md`，打开已安装列表核对。界面导入和手动解压任选其一。
+
+新建对话，选择技能或直接发送下面的问题。下文示例中的 `$` 前缀是 Codex 的调用方式，其他客户端可直接点名技能。
+
+```text
+请用 code-review-perf，参考 references/performance.md。只知道接口耗时翻倍，能认定是 CPU 热点吗？请给出一个最小验证办法，不运行测试。
+```
+
+应区分排队、外部依赖与计算成本，明确哪些仍需测量。 若资料无法读取，请检查目录是否多套了一层。可从[同一发行页](https://github.com/wqliceman/code-review-perf/releases/latest)下载 `SHA256SUMS`，用 `Get-FileHash 文件名 -Algorithm SHA256` 核对对应行。不要把源码包或带版本号的脚本安装包上传到 WorkBuddy。
+
+[WorkBuddy 安装说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) · [Agent Skills 规范](https://agentskills.io/specification)
+
+### Codex 双技能固定版本安装
+
 下列固定版本命令和校验值对应已发布的安装包。使用本地源码时，以 `skills/code-review-perf/SKILL.md` 中的版本为准，核对本地修改后从仓库根目录执行 `.\install.ps1 -Update`。
 
-**新电脑推荐直接用 Codex 安装。** 两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
+两个技能独立发布，只装一个也能使用。以下方式任选一种，每台电脑执行一次。已在项目里安装过时，先检查项目目录，避免与用户级入口重复。已有旧版请看[升级和回退](#升级和回退)，无需先卸载。
 
 | 使用场景 | 安装方法 |
 | --- | --- |
@@ -283,7 +306,7 @@ git switch --detach v1.0.1
 
 ## 团队分发
 
-当 `main` 上的 `skills/code-review-perf/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/code-review-perf/releases/latest)，附完整离线包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
+当 `main` 上的 `skills/code-review-perf/SKILL.md` 中 `metadata.version` 递增时，[发布工作流](.github/workflows/release.yml)会创建对应的 `vX.Y.Z` 标签和 [GitHub Release](https://github.com/wqliceman/code-review-perf/releases/latest)，附原有带版本号的离线包、通用包、WorkBuddy 专用包和 `SHA256SUMS`。同版本跳过，降级或标签指向其他提交时停止。本页的双技能安装示例固定到已核验的版本，后续可从 Release 选择新版。
 
 1. 维护者先核对技能中的 `metadata.version`、Git 标签及发布说明。选择一个稳定版本，保留同批 ZIP 和 SHA256SUMS。
 2. 工程师可以直接从 [Releases](https://github.com/wqliceman/code-review-perf/releases) 下载。离线环境可在授权范围内分发这两个文件，无需复制个人 Codex 配置和登录信息。

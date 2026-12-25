@@ -6,6 +6,7 @@ on:
     paths:
       - skills/code-review-perf/SKILL.md
       - .github/workflows/release.yml
+      - scripts/package.py
 
 permissions:
   contents: write
@@ -25,7 +26,7 @@ jobs:
         id: package
         shell: /usr/bin/python3 {0}
         run: |
-          import json, os, re, subprocess, zipfile
+          import json, os, re, subprocess, sys, zipfile
           from pathlib import Path
           import yaml
 
@@ -55,6 +56,7 @@ jobs:
           with zipfile.ZipFile(package) as archive:
               if archive.testzip() or archive.comment.decode() != os.environ["GITHUB_SHA"]:
                   raise ValueError("离线包校验失败")
+          subprocess.run([sys.executable, "scripts/package.py", package], check=True)
           print(f"{old} -> {new}, {package}")
           if new > old:
               with open(os.environ["GITHUB_OUTPUT"], "a") as output:
@@ -69,8 +71,11 @@ jobs:
         run: |
           set -euo pipefail
           zip="$SKILL-$TAG.zip"
-          sha256sum "$zip" > SHA256SUMS
+          packages=("$zip" "$SKILL.zip" "$SKILL-workbuddy.zip")
+          sha256sum "${packages[@]}" > SHA256SUMS
           git log --format='- %s (%h)' "$BEFORE..$GITHUB_SHA" > notes.md
+          printf '\n- WorkBuddy 请导入 `%s-workbuddy.zip`，在已安装列表启用技能。\n' "$SKILL" >> notes.md
+          printf '%s\n' "- 通用客户端请解压 $SKILL.zip 并安装其中的 $SKILL 文件夹。" >> notes.md
           printf '\n下载 %s 和 SHA256SUMS，校验并解压后运行 `./install.ps1`，升级加 `-Update`。\n' "$zip" >> notes.md
 
           if git show-ref --verify --quiet "refs/tags/$TAG"; then
@@ -87,5 +92,5 @@ jobs:
               tag -a "$TAG" "$GITHUB_SHA" -m "$SKILL $TAG"
             git push origin "refs/tags/$TAG"
           fi
-          gh release create "$TAG" "$zip" SHA256SUMS --verify-tag \
+          gh release create "$TAG" "${packages[@]}" SHA256SUMS --verify-tag \
             --title "$SKILL $TAG" --notes-file notes.md

@@ -1,13 +1,15 @@
 ---
 name: code-review-perf
 metadata:
-  version: "1.0.4"
-description: "面向代码评审与性能提升的中文工程技能。用于快速审查 Git 变更、深度复评项目或模块、诊断性能瓶颈与长稳风险、架构做减法、发布前 Go/No-Go、整改台账复核与多阶段验收，以及有明确实施要求的优化与复测。对有争议的功能和优化，参考同类产品判断是否值得改。适配 Go、C#/.NET、Vue/TypeScript 和工业网关。适用于 code review、performance review、profiling 与 regression review。普通功能开发或纯视觉设计无需启动整套评审。"
+  version: "1.0.5"
+description: "面向代码评审与性能提升的中文工程技能（Code Review & Performance）。用于快速审查 Git 变更、深度复评项目或模块、诊断性能瓶颈与长稳风险、架构做减法、发布前 Go/No-Go、整改台账复核与多阶段验收，以及有明确实施要求的优化与复测。对有争议的功能和优化，参考同类产品判断是否值得改。适配 Go、C#/.NET、Vue/TypeScript 和工业网关。适用于 code review、performance review、profiling 与 regression review。普通功能开发或纯视觉设计无需启动整套评审。"
 ---
 
 # 代码深度评审与性能优化
 
 默认用中文，先给影响决策的结论。保护已生效配置、业务语义、既有设备和数据。评审可以得出“未发现明确缺陷”“建议保持现状”或“证据不足，先测量”。
+
+文中的 `references/` 和 `assets/` 路径相对于本技能的 `SKILL.md`。按需读取资料和模板。客户端无法读取文件或访问项目时，说明缺少的证据，先基于用户提供的材料分析，不声称已查阅源码或完成验证。
 
 ## 先判断用户要什么
 
